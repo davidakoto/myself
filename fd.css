@@ -1,0 +1,57 @@
+:root{
+    --bg: #cfffea; /* light blue page background */
+    --card: #ffffff;
+    --accent: #0b63d1;
+    --muted: #4b5563;
+}
+
+*{box-sizing:border-box}
+body{
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    /* Blue gradient background */
+    background: linear-gradient(180deg, #e6fcff 0%, var(--bg) 100%);
+    color: #111827;
+    margin: 0;
+    padding: 24px;
+    -webkit-font-smoothing:antialiased;
+}
+
+.container{
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 28px;
+    background: var(--card);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    border-radius: 12px;
+}
+
+h1{font-size:1.75rem;color:var(--accent);margin:0 0 12px}
+h2{font-size:1.15rem;color:#0f1724;margin-top:18px}
+p{color:var(--muted);line-height:1.6;margin:8px 0}
+
+strong{color:#300b29}
+
+.video-wrapper{display:flex;justify-content:center;margin:18px 0}
+video{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(12, 26, 40, 0.06)}
+
+.family{margin-top:18px}
+.gallery{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.gallery img{border-radius:8px;box-shadow:0 8px 20px rgba(8, 30, 19, 0.06);object-fit:cover;transition:transform .22s ease,box-shadow .22s ease}
+.gallery img:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 40px rgba(8,12,30,0.12)}
+
+/* Prefer CSS sizes over HTML width attributes for responsiveness */
+.gallery img[width="300"]{flex:0 0 300px}
+.gallery img[width="200"]{flex:0 0 200px}
+
+@media (max-width:780px){
+    .container{margin:12px;padding:16px}
+    .gallery img[width="300"], .gallery img[width="200"]{flex:1 1 calc(50% - 14px)}
+    h1{font-size:1.4rem}
+}
+
+@media (max-width:420px){
+    .gallery img[width="300"], .gallery img[width="200"]{flex:1 1 100%}
+}
+
+/* small utilities */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
